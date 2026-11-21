@@ -1,0 +1,18 @@
+# Python environments & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Gateway (TypeScript)
+node_modules/
+.next/
+dist/
+
+# Secrets & local environment variables
+.env
+.env.local
+*.env
+
+# Optional: Uncomment the line below if your SQLite database is huge
+# data/*.sqlite
