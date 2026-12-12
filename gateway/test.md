@@ -18,7 +18,7 @@ Complete operational reference for the **Governed Hybrid RAG & Text-to-SQL** sys
   - **Audit & Groundedness Logging:** Runs `run_eval_and_audit` via FastAPI `BackgroundTasks` to score groundedness (`0.0` to `1.0`) and write to `audit_logs`.
 - **Next.js Gateway & UI (`gateway/app/page.tsx` + `gateway/app/api/chat/route.ts`):**
   - Provides **Active Role** (`employee`, `analyst`, `admin`) and **Doc Filter** (`All Sources`, `PDFs Only`, `Web Pages Only`) controls in the UI, proxied via `/api/chat` to FastAPI (`http://127.0.0.1:8000/chat`).
-
+  
 ---
 
 ## 2. Environment Setup (`requirements.txt`)

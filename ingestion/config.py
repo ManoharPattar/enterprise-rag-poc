@@ -46,7 +46,7 @@ SOURCES_CONFIG = {
     ],
     "web_urls": [
         {
-            "url": "https://en.wikipedia.org/wiki/Infinite_context",
+            "url": "https://pes.edu/programs/",
             "doc_type": "reference",
             "allowed_roles": ["employee", "analyst", "admin"]
         },

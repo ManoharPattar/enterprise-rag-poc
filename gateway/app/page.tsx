@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Send, Bot, Database, FileText, Loader2, Sparkles, ShieldAlert } from "lucide-react";
 
 type RoleOption = "employee" | "analyst" | "admin";
@@ -21,8 +23,13 @@ export default function Home() {
   const [meta, setMeta] = useState<ChatMeta>({});
   const [loading, setLoading] = useState(false);
 
-  const suggestedQueries = [
+  const sqlSuggestedQueries = [
     "Show top 5 orders by Sales from superstore_sales.",
+    "What is the average age of employees who travel frequently for business?",
+  ];
+
+  const docSuggestedQueries = [
+    "All Postgraduate Programs offered by PES",
     "How do I connect and set up the WNR854T wireless router?",
     "What is Infinite Context?",
   ];
@@ -94,7 +101,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-6 py-12 flex flex-col gap-6">
+      <main className="max-w-4xl mx-auto px-6 py-10 flex flex-col gap-5">
         {/* Role & Source Filter Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm">
           <div className="flex items-center gap-3">
@@ -132,6 +139,25 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Route Instruction Banner */}
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-600 grid grid-cols-1 md:grid-cols-2 gap-3 shadow-sm">
+          <div className="flex items-start gap-2">
+            <Database size={16} className="text-blue-600 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-semibold text-slate-800">SQL Route (Structured Tables):</span>{" "}
+              Ask for counts, averages, totals, or top rows from <code>superstore_sales</code> or{" "}
+              <code>hr_attrition</code> (role permissions apply).
+            </div>
+          </div>
+          <div className="flex items-start gap-2">
+            <FileText size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-semibold text-slate-800">DOC Route (PDFs &amp; Web Pages):</span>{" "}
+              Ask about handbooks, manuals, policies, or web pages (controlled by Doc Filter).
+            </div>
+          </div>
+        </div>
+
         {/* Search Input Section */}
         <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 focus-within:ring-4 focus-within:ring-blue-50 focus-within:border-blue-300 transition-all duration-300">
           <form
@@ -145,7 +171,7 @@ export default function Home() {
               type="text"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              placeholder="Ask anything about sales tables, setup manuals, or web articles..."
+              placeholder="Ask about sales/HR metrics (SQL) or manuals, policies, and web pages (DOC)..."
               className="flex-1 w-full p-4 outline-none text-lg bg-transparent placeholder-slate-400"
               disabled={loading}
             />
@@ -161,24 +187,49 @@ export default function Home() {
 
         {/* Suggested Queries (Empty State) */}
         {!answer && !loading && (
-          <section className="flex flex-col items-center justify-center mt-8 text-center">
-            <div className="bg-blue-50 text-blue-600 p-4 rounded-full mb-4">
-              <Bot size={32} />
+          <section className="flex flex-col items-center justify-center mt-4 text-center">
+            <div className="bg-blue-50 text-blue-600 p-3.5 rounded-full mb-3">
+              <Bot size={28} />
             </div>
-            <h2 className="text-2xl font-semibold mb-2 text-slate-700">How can I help you today?</h2>
-            <p className="text-slate-500 mb-6 max-w-lg">
-              Switch roles above to test RBAC permissions, or click a sample prompt to route across SQL tables and vector documents.
+            <h2 className="text-xl font-semibold mb-1 text-slate-700">How can I help you today?</h2>
+            <p className="text-slate-500 text-sm mb-5 max-w-lg">
+              Switch roles above to test RBAC permissions, or click a sample prompt below to test SQL vs. Document routing.
             </p>
-            <div className="flex flex-wrap gap-3 justify-center max-w-2xl">
-              {suggestedQueries.map((q, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleQuery(q)}
-                  className="bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md text-sm text-slate-600 py-2.5 px-5 rounded-full transition-all text-left"
-                >
-                  {q}
-                </button>
-              ))}
+
+            <div className="w-full max-w-2xl flex flex-col gap-4 text-left">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2 px-1">
+                  SQL Route Examples
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {sqlSuggestedQueries.map((q, idx) => (
+                    <button
+                      key={`sql-${idx}`}
+                      onClick={() => handleQuery(q)}
+                      className="bg-white border border-blue-200 hover:border-blue-400 hover:shadow-sm text-xs text-slate-700 py-2 px-4 rounded-full transition-all"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-2 px-1">
+                  DOC Route Examples (PDF + Web)
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {docSuggestedQueries.map((q, idx) => (
+                    <button
+                      key={`doc-${idx}`}
+                      onClick={() => handleQuery(q)}
+                      className="bg-white border border-emerald-200 hover:border-emerald-400 hover:shadow-sm text-xs text-slate-700 py-2 px-4 rounded-full transition-all"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         )}
@@ -225,8 +276,37 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="p-6 md:p-8 text-slate-700 leading-relaxed whitespace-pre-wrap text-base">
-              {answer}
+            <div className="p-6 md:p-8 text-slate-700 leading-relaxed text-base space-y-3">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  h1: ({ children }) => <h1 className="text-xl font-bold text-slate-900 mt-2 mb-1">{children}</h1>,
+                  h2: ({ children }) => <h2 className="text-lg font-bold text-slate-900 mt-3 mb-1">{children}</h2>,
+                  h3: ({ children }) => <h3 className="text-base font-semibold text-slate-900 mt-2 mb-1">{children}</h3>,
+                  p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                  ul: ({ children }) => <ul className="list-disc pl-6 space-y-1 my-2">{children}</ul>,
+                  ol: ({ children }) => <ol className="list-decimal pl-6 space-y-1 my-2">{children}</ol>,
+                  table: ({ children }) => (
+                    <div className="overflow-x-auto my-3 border border-slate-200 rounded-lg">
+                      <table className="min-w-full text-sm text-left border-collapse">{children}</table>
+                    </div>
+                  ),
+                  thead: ({ children }) => <thead className="bg-slate-100 text-slate-800">{children}</thead>,
+                  th: ({ children }) => <th className="px-3 py-2 border-b border-slate-200 font-semibold">{children}</th>,
+                  td: ({ children }) => <td className="px-3 py-2 border-b border-slate-100">{children}</td>,
+                  code: ({ children }) => (
+                    <code className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-xs">{children}</code>
+                  ),
+                }}
+              >
+                {answer}
+              </ReactMarkdown>
+
+              {meta.blocked && meta.blockReason && (
+                <div className="mt-4 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5">
+                  <strong>Governance Note:</strong> {meta.blockReason}. Try switching to an authorized role or rephrasing for document search if you are not querying a SQL table.
+                </div>
+              )}
             </div>
 
             {meta.sources && meta.sources.length > 0 && (
