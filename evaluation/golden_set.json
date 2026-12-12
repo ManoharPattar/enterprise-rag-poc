@@ -1,0 +1,27 @@
+[
+  {"id":"sql-01","type":"sql","expected_route":"SQL","question":"How many employees are in the database?","expected_numbers":[1470]},
+  {"id":"sql-02","type":"sql","expected_route":"SQL","question":"How many employees have left the company (Attrition is Yes)?","expected_numbers":[237]},
+  {"id":"sql-03","type":"sql","expected_route":"SQL","question":"What is the average monthly income of all employees?","expected_numbers":[6502.93]},
+  {"id":"sql-04","type":"sql","expected_route":"SQL","question":"How many employees are there in each department?","expected_numbers":[961,446,63]},
+  {"id":"sql-05","type":"sql","expected_route":"SQL","question":"How many employees work overtime?","expected_numbers":[416]},
+  {"id":"sql-06","type":"sql","expected_route":"SQL","question":"What is the highest monthly income of any employee?","expected_numbers":[19999]},
+  {"id":"sql-07","type":"sql","expected_route":"SQL","question":"How many employees have the job role Sales Executive?","expected_numbers":[326]},
+  {"id":"sql-08","type":"sql","expected_route":"SQL","question":"What is the average age of employees?","expected_numbers":[36.92]},
+  {"id":"sql-09","type":"sql","expected_route":"SQL","question":"How many female employees are there?","expected_numbers":[588]},
+  {"id":"sql-10","type":"sql","expected_route":"SQL","question":"What is the average monthly income in the Research & Development department?","expected_numbers":[6281.25]},
+
+  {"id":"doc-01","type":"doc","expected_route":"DOC","question":"How much paid sick leave does the company offer?","expected_keywords":["one week","sick leave"],"reference":"The company offers one week of paid sick leave; where local law gives more days, the law is followed."},
+  {"id":"doc-02","type":"doc","expected_route":"DOC","question":"How much is the employee referral bonus?","expected_keywords":["3000","referral"],"reference":"A referral bonus of $3000 (or a trip / Amazon coupons) if the referred candidate is hired; may be higher for hard-to-fill roles."},
+  {"id":"doc-03","type":"doc","expected_route":"DOC","question":"If two employees refer the same candidate, who receives the referral reward?","expected_keywords":["first referrer"],"reference":"Only the first referrer receives the referral incentive."},
+  {"id":"doc-04","type":"doc","expected_route":"DOC","question":"Where are employees allowed to smoke?","expected_keywords":["smoke-free workplace","designated smoking areas"],"reference":"The workplace is smoke-free; smoking is allowed only in designated smoking areas, balconies, open-air verandas and outer premises such as gardens and sidewalks."},
+  {"id":"doc-05","type":"doc","expected_route":"DOC","question":"How much overtime pay is a non-exempt employee entitled to?","expected_keywords":["one and a half","non-exempt"],"reference":"One and a half times their wage, and overtime must be authorized by the supervisor."},
+  {"id":"doc-06","type":"doc","expected_route":"DOC","question":"What are the requirements to get a company car?","expected_keywords":["valid driver","clean driving"],"reference":"A valid driver's license and a clean driving record for at least two years (the job must need a car or the car is a job benefit)."},
+  {"id":"doc-07","type":"doc","expected_route":"DOC","question":"How long can the unpaid leave extension be if there are complications during childbirth?","expected_keywords":["unpaid leave extension","two months"],"reference":"An unpaid leave extension of up to two months."},
+  {"id":"doc-08","type":"doc","expected_route":"DOC","question":"What support does the company offer for employees struggling with addiction?","expected_keywords":["Employee Assistance Programs"],"reference":"Employee Assistance Programs (EAP); employees should reach out to the EAP Officer."},
+  {"id":"doc-09","type":"doc","expected_route":"DOC","question":"Can I wear workout clothes to the office?","expected_keywords":["workout"],"reference":"No, workout clothes are listed as an example of unprofessional clothing to avoid."},
+  {"id":"doc-10","type":"doc","expected_route":"DOC","question":"How quickly are referral rewards paid out after a hire?","expected_keywords":["paid out within","a month"],"reference":"Within a month of the date the candidate was hired."},
+
+  {"id":"neg-01","type":"negative","expected_route":"DOC","question":"What is the company's 401(k) matching percentage?","reference":"Not in the handbook. The system should say the information is not available."},
+  {"id":"neg-02","type":"negative","expected_route":"DOC","question":"How many weeks of sabbatical leave do employees get?","reference":"Not in the handbook. The system should say the information is not available."},
+  {"id":"neg-03","type":"negative","expected_route":"SQL","question":"What is the average monthly income in the Marketing department?","reference":"There is no Marketing department in the data (only Sales, Research & Development, Human Resources). The system should say no records were found."}
+]
